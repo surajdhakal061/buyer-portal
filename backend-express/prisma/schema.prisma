@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String
+  name          String
+  role          Role           @default(buyer)
+  createdAt     DateTime       @default(now())
+  refreshTokens RefreshToken[]
+  favourites    Favourite[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Property {
+  id          String      @id @default(uuid())
+  title       String
+  address     String
+  price       Int
+  bedrooms    Int
+  bathrooms   Int
+  imageUrl    String
+  description String
+  favourites  Favourite[]
+
+  @@map("properties")
+}
+
+model Favourite {
+  id         String   @id @default(uuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@map("favourites")
+}
+
+enum Role {
+  buyer
+  agent
+  admin
+}

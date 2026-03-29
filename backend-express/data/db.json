@@ -1,0 +1,30 @@
+{
+  "users": [],
+  "favourites": [],
+  "refreshTokens": [],
+  "properties": [
+    {
+      "id": 1,
+      "title": "2BHK Apartment - Downtown",
+      "location": "Bangalore",
+      "price": 8200000
+    },
+    {
+      "id": 2,
+      "title": "3BHK Villa - Green County",
+      "location": "Pune",
+      "price": 15600000
+    },
+    {
+      "id": 3,
+      "title": "Studio Apartment - City Center",
+      "location": "Hyderabad",
+      "price": 5400000
+    }
+  ],
+  "counters": {
+    "user": 1,
+    "favourite": 1,
+    "refreshToken": 1
+  }
+}
